@@ -41,14 +41,17 @@ on:
         description: Runner OS
         type: string
         required: true
+        default: ubuntu-latest
       cc:
         description: C compiler
         type: string
         required: true
+        default: clang
       cxx:
         description: C++ compiler
         type: string
         required: false
+        default: clang++
       cache-key:
         description: Cache key
         type: string
@@ -61,6 +64,7 @@ on:
         description: SourceMod branch
         type: string
         required: false
+        default: 1.12-dev
       upload:
         description: Upload package artifact
         type: boolean
