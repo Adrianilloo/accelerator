@@ -35,6 +35,52 @@ on:
         type: string
         required: false
 
+  workflow_dispatch:
+    inputs:
+      os:
+        description: Runner OS
+        type: string
+        required: true
+      cc:
+        description: C compiler
+        type: string
+        required: true
+      cxx:
+        description: C++ compiler
+        type: string
+        required: false
+      cache-key:
+        description: Cache key
+        type: string
+        required: false
+      cache-dir:
+        description: Cache directory
+        type: string
+        required: false
+      sourcemod-branch:
+        description: SourceMod branch
+        type: string
+        required: false
+      upload:
+        description: Upload package artifact
+        type: boolean
+        required: false
+        default: false
+      upload-artifact-name:
+        description: Artifact name
+        type: string
+        required: false
+        default: package
+      debug:
+        description: Enable debug build
+        type: boolean
+        required: false
+        default: false
+      container:
+        description: Container image
+        type: string
+        required: false
+
 jobs:
   build:
     name: ${{ inputs.os }}-${{ inputs.cc }}
