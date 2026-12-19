@@ -106,8 +106,7 @@ jobs:
         run: |
           sudo dpkg --add-architecture i386
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --allow-downgrades \
-            linux-libc-dev/bullseye linux-libc-dev:i386/bullseye zstd
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --allow-downgrades g++-multilib
 
       - name: Select compiler
         if: startsWith(runner.os, 'Linux')
