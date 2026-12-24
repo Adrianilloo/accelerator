@@ -94,6 +94,7 @@ jobs:
     env:
       CACHE_KEY: ${{ inputs.cache-key }}
       CACHE_DIR: ${{ inputs.cache-dir }}
+      DEBIAN_FRONTEND: noninteractive
     steps:
       - uses: actions/checkout@v7
         with:
@@ -104,9 +105,10 @@ jobs:
         if: startsWith(runner.os, 'Linux')
         shell: bash
         run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --allow-downgrades g++-multilib
+          SUDO=`type -p sudo || :`
+          $SUDO dpkg --add-architecture i386
+          $SUDO apt-get update
+          $SUDO apt-get install -y --no-install-recommends --allow-downgrades g++-multilib
 
       - name: Select compiler
         if: startsWith(runner.os, 'Linux')
